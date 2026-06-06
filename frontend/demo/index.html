@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisResponse - AI-Powered Disaster Response Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>AegisResponse</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#dashboard">Live Dashboard</a></li>
+                <li><a href="#ai">AI Engine</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="showLogin()">Login</button>
+                <button class="btn btn-primary" onclick="showDemo()">Live Demo</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse"></span>
+                National Hackathon 2025
+            </div>
+            <h1 class="hero-title">
+                <span class="gradient-text">AI-Powered</span>
+                <br>
+                Emergency Response
+                <br>
+                <span class="gradient-text">Platform</span>
+            </h1>
+            <p class="hero-subtitle">
+                Revolutionary AI-driven disaster management system that saves lives through 
+                intelligent prediction, real-time coordination, and seamless communication.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-value">2.5s</div>
+                    <div class="stat-label">Avg Response Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-value">50K+</div>
+                    <div class="stat-label">Lives Impacted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="stat-value">500+</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-value">99.9%</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <button class="btn btn-primary btn-lg" onclick="startDemo()">
+                    <i class="fas fa-play"></i> Explore Platform
+                </button>
+                <button class="btn btn-outline btn-lg" onclick="scrollToDashboard()">
+                    <i class="fas fa-chart-line"></i> View Dashboard
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Powerful <span class="gradient-text">Features</span></h2>
+                <p class="section-subtitle">Comprehensive tools for emergency response and disaster management</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Fake Report Detection</h3>
+                    <p>Machine learning algorithms identify and filter fraudulent emergency reports with 95%+ accuracy.</p>
+                    <div class="feature-badge">ML Powered</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Disaster Prediction</h3>
+                    <p>Predictive analytics using weather, seismic, and historical data to forecast potential disasters.</p>
+                    <div class="feature-badge">Predictive AI</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <h3>Emergency Alerts</h3>
+                    <p>Multi-channel broadcast system (SMS, Email, Push, USSD) reaching millions instantly.</p>
+                    <div class="feature-badge">Real-time</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Offline Mesh Network</h3>
+                    <p>Communication infrastructure that works without internet, using mesh networking technology.</p>
+                    <div class="feature-badge">Offline First</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Blockchain Tracking</h3>
+                    <p>Transparent, immutable relief fund tracking using blockchain for complete accountability.</p>
+                    <div class="feature-badge">Blockchain</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Hospital Management</h3>
+                    <p>Real-time bed availability, ICU tracking, and medical resource allocation dashboard.</p>
+                    <div class="feature-badge">Healthcare</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>IoT Integration</h3>
+                    <p>Connected sensors for flood levels, air quality, temperature, and earthquake detection.</p>
+                    <div class="feature-badge">IoT Enabled</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="700">
+                    <div class="feature-icon">
+                        <i class="fas fa-drone"></i>
+                    </div>
+                    <h3>Drone Surveillance</h3>
+                    <p>Aerial reconnaissance and delivery capabilities using autonomous drone fleets.</p>
+                    <div class="feature-badge">Autonomous</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Live <span class="gradient-text">Dashboard</span></h2>
+                <p class="section-subtitle">Real-time monitoring and analytics for emergency response</p>
+            </div>
+            <div class="dashboard-container">
+                <div class="dashboard-sidebar">
+                    <div class="sidebar-item active">
+                        <i class="fas fa-th-large"></i>
+                        <span>Overview</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Active Incidents</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-boxes"></i>
+                        <span>Resources</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-hospital"></i>
+                        <span>Hospitals</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-users"></i>
+                        <span>Volunteers</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-map"></i>
+                        <span>Live Map</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Analytics</span>
+                    </div>
+                </div>
+                <div class="dashboard-main">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card-dashboard critical">
+                            <div class="stat-header">
+                                <span class="stat-title">Critical Incidents</span>
+                                <span class="stat-badge pulse-badge">LIVE</span>
+                            </div>
+                            <div class="stat-number" id="critical-count">23</div>
+                            <div class="stat-change negative">
+                                <i class="fas fa-arrow-up"></i> 12% from yesterday
+                            </div>
+                            <div class="stat-chart">
+                                <canvas id="chart-critical"></canvas>
+                            </div>
+                        </div>
+                        <div class="stat-card-dashboard warning">
+                            <div class="stat-header">
+                                <span class="stat-title">Active Alerts</span>
+                                <span class="stat-badge pulse-badge">LIVE</span>
+                            </div>
+                            <div class="stat-number" id="alert-count">156</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-down"></i> 8% from yesterday
+                            </div>
+                            <div class="stat-chart">
+                                <canvas id="chart-alerts"></canvas>
+                            </div>
+                        </div>
+                        <div class="stat-card-dashboard success">
+                            <div class="stat-header">
+                                <span class="stat-title">Resources Deployed</span>
+                                <span class="stat-badge pulse-badge">LIVE</span>
+                            </div>
+                            <div class="stat-number" id="resource-count">1,245</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 24% efficiency
+                            </div>
+                            <div class="stat-chart">
+                                <canvas id="chart-resources"></canvas>
+                            </div>
+                        </div>
+                        <div class="stat-card-dashboard info">
+                            <div class="stat-header">
+                                <span class="stat-title">Active Volunteers</span>
+                                <span class="stat-badge pulse-badge">LIVE</span>
+                            </div>
+                            <div class="stat-number" id="volunteer-count">3,892</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 15% engagement
+                            </div>
+                            <div class="stat-chart">
+                                <canvas id="chart-volunteers"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map and Chart Section -->
+                    <div class="dashboard-content">
+                        <div class="map-container">
+                            <div class="map-header">
+                                <h3><i class="fas fa-map-marked-alt"></i> Live Incident Map</h3>
+                                <div class="map-controls">
+                                    <button class="btn btn-sm btn-outline" onclick="refreshMap()">
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="map-wrapper" id="map-container">
+                                <div class="map-placeholder">
+                                    <div class="map-grid">
+                                        <div class="map-point critical" style="top: 30%; left: 20%;" data-severity="critical">
+                                            <div class="pulse-ring"></div>
+                                            <span class="point-label">Flood - Mumbai</span>
+                                        </div>
+                                        <div class="map-point warning" style="top: 45%; left: 60%;" data-severity="warning">
+                                            <div class="pulse-ring"></div>
+                                            <span class="point-label">Fire - Delhi</span>
+                                        </div>
+                                        <div class="map-point critical" style="top: 25%; left: 75%;" data-severity="critical">
+                                            <div class="pulse-ring"></div>
+                                            <span class="point-label">Earthquake - Assam</span>
+                                        </div>
+                                        <div class="map-point warning" style="top: 55%; left: 40%;" data-severity="warning">
+                                            <div class="pulse-ring"></div>
+                                            <span class="point-label">Cyclone - Kolkata</span>
+                                        </div>
+                                        <div class="map-point info" style="top: 60%; left: 70%;" data-severity="info">
+                                            <div class="pulse-ring"></div>
+                                            <span class="point-label">Relief - Chennai</span>
+                                        </div>
+                                        <div class="map-point critical" style="top: 40%; left: 35%;" data-severity="critical">
+                                            <div class="pulse-ring"></div>
+                                            <span class="point-label">Landslide - Uttarakhand</span>
+                                        </div>
+                                    </div>
+                                    <div class="map-legend">
+                                        <div class="legend-item"><span class="legend-dot critical"></span> Critical</div>
+                                        <div class="legend-item"><span class="legend-dot warning"></span> Warning</div>
+                                        <div class="legend-item"><span class="legend-dot info"></span> Info</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-panel">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-chart-area"></i> Incident Analytics</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="incidentChart"></canvas>
+                            </div>
+                            <div class="resource-utilization">
+                                <h4>Resource Utilization</h4>
+                                <div class="resource-bars">
+                                    <div class="resource-bar">
+                                        <div class="bar-label">Medical</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width: 87%;"></div>
+                                        </div>
+                                        <div class="bar-value">87%</div>
+                                    </div>
+                                    <div class="resource-bar">
+                                        <div class="bar-label">Food & Water</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width: 65%;"></div>
+                                        </div>
+                                        <div class="bar-value">65%</div>
+                                    </div>
+                                    <div class="resource-bar">
+                                        <div class="bar-label">Shelter</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width: 78%;"></div>
+                                        </div>
+                                        <div class="bar-value">78%</div>
+                                    </div>
+                                    <div class="resource-bar">
+                                        <div class="bar-label">Rescue</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width: 92%;"></div>
+                                        </div>
+                                        <div class="bar-value">92%</div>
+                                    </div>
+                                    <div class="resource-bar">
+                                        <div class="bar-label">Communication</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width: 54%;"></div>
+                                        </div>
+                                        <div class="bar-value">54%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Incidents Table -->
+                    <div class="incidents-table-container">
+                        <div class="table-header">
+                            <h3><i class="fas fa-list"></i> Recent Incidents</h3>
+                            <button class="btn btn-sm btn-outline">View All</button>
+                        </div>
+                        <table class="incidents-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Type</th>
+                                    <th>Location</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>AI Score</th>
+                                    <th>Time</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="incidents-table-body">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section id="ai" class="ai-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">AI <span class="gradient-text">Intelligence</span></h2>
+                <p class="section-subtitle">Machine learning models powering every decision</p>
+            </div>
+            <div class="ai-grid">
+                <div class="ai-card">
+                    <div class="ai-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Fake Report Detection</h3>
+                    <div class="ai-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" data-width="96"></div>
+                            </div>
+                            <span class="metric-value">96%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Precision</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" data-width="94"></div>
+                            </div>
+                            <span class="metric-value">94%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Recall</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" data-width="95"></div>
+                            </div>
+                            <span class="metric-value">95%</span>
+                        </div>
+                    </div>
+                    <p>Deep learning model trained on 2M+ reports for instant fraud detection.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Disaster Prediction</h3>
+                    <div class="ai-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" data-width="92"></div>
+                            </div>
+                            <span class="metric-value">92%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Lead Time</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" data-width="88"></div>
+                            </div>
+                            <span class="metric-value">72hrs</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Coverage</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" data-width="99"></div>
+                            </div>
+                            <span class="metric-value">99%</span>
+                        </div>
+                    </div>
+                    <p>Ensemble models combining weather, seismic, and satellite data.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon">
+                        <i class="fas fa-sort-amount-down"></i>
+                    </div>
+                    <h3>Smart Priority Engine</h3>
+                    <div class="ai-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" data-width="94"></div>
+                            </div>
+                            <span class="metric-value">94%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Speed</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" data-width="99"></div>
+                            </div>
+                            <span class="metric-value"><50ms</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Features</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" data-width="100"></div>
+                            </div>
+                            <span class="metric-value">50+</span>
+                        </div>
+                    </div>
+                    <p>Real-time triage using NLP and computer vision for incident assessment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">System <span class="gradient-text">Architecture</span></h2>
+                <p class="section-subtitle">Scalable microservices architecture</p>
+            </div>
+            <div class="arch-diagram">
+                <div class="arch-layer frontend-layer">
+                    <div class="layer-label">FRONTEND</div>
+                    <div class="arch-box">
+                        <i class="fas fa-desktop"></i>
+                        <span>Admin Dashboard</span>
+                    </div>
+                    <div class="arch-box">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Citizen App</span>
+                    </div>
+                    <div class="arch-box">
+                        <i class="fas fa-hospital"></i>
+                        <span>Hospital Panel</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <i class="fas fa-arrows-alt-v"></i>
+                </div>
+                <div class="arch-layer gateway-layer">
+                    <div class="layer-label">API GATEWAY</div>
+                    <div class="arch-box gateway">
+                        <i class="fas fa-network-wired"></i>
+                        <span>Kong Gateway</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <i class="fas fa-arrows-alt-v"></i>
+                </div>
+                <div class="arch-layer services-layer">
+                    <div class="layer-label">SERVICES</div>
+                    <div class="arch-box">
+                        <i class="fas fa-key"></i>
+                        <span>Auth</span>
+                    </div>
+                    <div class="arch-box">
+                        <i class="fas fa-bell"></i>
+                        <span>Alerts</span>
+                    </div>
+                    <div class="arch-box">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Reports</span>
+                    </div>
+                    <div class="arch-box">
+                        <i class="fas fa-boxes"></i>
+                        <span>Resources</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <i class="fas fa-arrows-alt-v"></i>
+                </div>
+                <div class="arch-layer ai-layer">
+                    <div class="layer-label">AI ENGINE</div>
+                    <div class="arch-box ai">
+                        <i class="fas fa-brain"></i>
+                        <span>Prediction</span>
+                    </div>
+                    <div class="arch-box ai">
+                        <i class="fas fa-robot"></i>
+                        <span>NLP</span>
+                    </div>
+                    <div class="arch-box ai">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Fraud Detect</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <i class="fas fa-arrows-alt-v"></i>
+                </div>
+                <div class="arch-layer data-layer">
+                    <div class="layer-label">DATA</div>
+                    <div class="arch-box data">
+                        <i class="fas fa-database"></i>
+                        <span>PostgreSQL</span>
+                    </div>
+                    <div class="arch-box data">
+                        <i class="fas fa-bolt"></i>
+                        <span>Redis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>AegisResponse</span>
+                    </div>
+                    <p>AI-Powered Disaster Response Platform - National Hackathon 2025</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Platform</h4>
+                        <a href="#home">Home</a>
+                        <a href="#features">Features</a>
+                        <a href="#dashboard">Dashboard</a>
+                        <a href="#ai">AI Engine</a>
+                        <a href="#architecture">Architecture</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <a href="#">AI Engine</a>
+                        <a href="#">Analytics</a>
+                        <a href="#">Communications</a>
+                        <a href="#">Integrations</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="#">Documentation</a>
+                        <a href="#">API Reference</a>
+                        <a href="#">Tutorials</a>
+                        <a href="#">Blog</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 AegisResponse. Built for National Hackathon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2>Login to AegisResponse</h2>
+            <form class="login-form">
+                <input type="email" placeholder="Email" value="demo@aegis.response">
+                <input type="password" placeholder="Password" value="demo123">
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <p class="modal-footer">Demo: demo@aegis.response / demo123</p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

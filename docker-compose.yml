@@ -1,0 +1,410 @@
+version: '3.8'
+
+services:
+  # Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: aegis-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: aegis_response
+      POSTGRES_USER: aegis_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    networks:
+      - aegis-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis_admin -d aegis_response"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Cache
+  redis:
+    image: redis:7-alpine
+    container_name: aegis-redis
+    restart: always
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - aegis-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Message Queue
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: aegis-rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: aegis_admin
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - aegis-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+      dockerfile: ../../deployment/docker/Dockerfile.node
+    container_name: aegis-api-gateway
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_URL=postgresql://aegis_admin:${DB_PASSWORD}@postgres:5432/aegis_response
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=${JWT_SECRET}
+      - RABBITMQ_URL=amqp://aegis_admin:${RABBITMQ_PASSWORD}@rabbitmq:5672
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - aegis-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Auth Service
+  auth-service:
+    build:
+      context: ./backend/auth-service
+      dockerfile: ../../deployment/docker/Dockerfile.node
+    container_name: aegis-auth-service
+    restart: always
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATABASE_URL=postgresql://aegis_admin:${DB_PASSWORD}@postgres:5432/aegis_response
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # Alert Service
+  alert-service:
+    build:
+      context: ./backend/alert-service
+      dockerfile: ../../deployment/docker/Dockerfile.node
+    container_name: aegis-alert-service
+    restart: always
+    ports:
+      - "3002:3002"
+    environment:
+      - NODE_ENV=production
+      - PORT=3002
+      - DATABASE_URL=postgresql://aegis_admin:${DB_PASSWORD}@postgres:5432/aegis_response
+      - RABBITMQ_URL=amqp://aegis_admin:${RABBITMQ_PASSWORD}@rabbitmq:5672
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # Report Service
+  report-service:
+    build:
+      context: ./backend/report-service
+      dockerfile: ../../deployment/docker/Dockerfile.node
+    container_name: aegis-report-service
+    restart: always
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=production
+      - PORT=3003
+      - DATABASE_URL=postgresql://aegis_admin:${DB_PASSWORD}@postgres:5432/aegis_response
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # Resource Service
+  resource-service:
+    build:
+      context: ./backend/resource-service
+      dockerfile: ../../deployment/docker/Dockerfile.node
+    container_name: aegis-resource-service
+    restart: always
+    ports:
+      - "3004:3004"
+    environment:
+      - NODE_ENV=production
+      - PORT=3004
+      - DATABASE_URL=postgresql://aegis_admin:${DB_PASSWORD}@postgres:5432/aegis_response
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # Tracking Service
+  tracking-service:
+    build:
+      context: ./backend/tracking-service
+      dockerfile: ../../deployment/docker/Dockerfile.node
+    container_name: aegis-tracking-service
+    restart: always
+    ports:
+      - "3005:3005"
+    environment:
+      - NODE_ENV=production
+      - PORT=3005
+      - DATABASE_URL=postgresql://aegis_admin:${DB_PASSWORD}@postgres:5432/aegis_response
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # Hospital Service
+  hospital-service:
+    build:
+      context: ./backend/hospital-service
+      dockerfile: ../../deployment/docker/Dockerfile.node
+    container_name: aegis-hospital-service
+    restart: always
+    ports:
+      - "3006:3006"
+    environment:
+      - NODE_ENV=production
+      - PORT=3006
+      - DATABASE_URL=postgresql://aegis_admin:${DB_PASSWORD}@postgres:5432/aegis_response
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # Notification Service
+  notification-service:
+    build:
+      context: ./backend/notification-service
+      dockerfile: ../../deployment/docker/Dockerfile.node
+    container_name: aegis-notification-service
+    restart: always
+    ports:
+      - "3007:3007"
+    environment:
+      - NODE_ENV=production
+      - PORT=3007
+      - RABBITMQ_URL=amqp://aegis_admin:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID}
+      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
+      - SENDGRID_API_KEY=${SENDGRID_API_KEY}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # Volunteer Service
+  volunteer-service:
+    build:
+      context: ./backend/volunteer-service
+      dockerfile: ../../deployment/docker/Dockerfile.node
+    container_name: aegis-volunteer-service
+    restart: always
+    ports:
+      - "3008:3008"
+    environment:
+      - NODE_ENV=production
+      - PORT=3008
+      - DATABASE_URL=postgresql://aegis_admin:${DB_PASSWORD}@postgres:5432/aegis_response
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # AI Engine - Fake Report Detection
+  ai-fake-detection:
+    build:
+      context: ./ai-engine/fake-report-detection
+      dockerfile: ../../deployment/docker/Dockerfile.python
+    container_name: aegis-ai-fake-detection
+    restart: always
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MODEL_PATH=/app/models
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - ./ai-engine/fake-report-detection/models:/app/models
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # AI Engine - Prediction Engine
+  ai-prediction:
+    build:
+      context: ./ai-engine/prediction-engine
+      dockerfile: ../../deployment/docker/Dockerfile.python
+    container_name: aegis-ai-prediction
+    restart: always
+    ports:
+      - "8002:8002"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # AI Engine - Priority Engine
+  ai-priority:
+    build:
+      context: ./ai-engine/priority-engine
+      dockerfile: ../../deployment/docker/Dockerfile.python
+    container_name: aegis-ai-priority
+    restart: always
+    ports:
+      - "8003:8003"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - aegis-network
+
+  # Frontend - Admin Dashboard
+  frontend-admin:
+    build:
+      context: ./frontend/admin-dashboard
+      dockerfile: ../../deployment/docker/Dockerfile.frontend
+    container_name: aegis-frontend-admin
+    restart: always
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://api-gateway:3000
+      - VITE_APP_MODE=production
+    depends_on:
+      - api-gateway
+    networks:
+      - aegis-network
+
+  # Frontend - Citizen App
+  frontend-citizen:
+    build:
+      context: ./frontend/citizen-app
+      dockerfile: ../../deployment/docker/Dockerfile.frontend
+    container_name: aegis-frontend-citizen
+    restart: always
+    ports:
+      - "5174:5173"
+    environment:
+      - VITE_API_URL=http://api-gateway:3000
+      - VITE_APP_MODE=production
+    depends_on:
+      - api-gateway
+    networks:
+      - aegis-network
+
+  # MLflow for AI Model Management
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: aegis-mlflow
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - MLFLOW_TRACKING_URI=sqlite:///mlflow.db
+    volumes:
+      - mlflow_data:/mlflow
+    networks:
+      - aegis-network
+
+  # Prometheus - Monitoring
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: aegis-prometheus
+    restart: always
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deployment/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    networks:
+      - aegis-network
+
+  # Grafana - Visualization
+  grafana:
+    image: grafana/grafana:latest
+    container_name: aegis-grafana
+    restart: always
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./deployment/monitoring/grafana:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    networks:
+      - aegis-network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  rabbitmq_data:
+    driver: local
+  mlflow_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  aegis-network:
+    driver: bridge
